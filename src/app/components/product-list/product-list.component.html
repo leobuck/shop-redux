@@ -1,0 +1,50 @@
+<mat-card class="dashboard-card">
+  <mat-card-header>
+    <mat-card-title> Ofertas </mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="dashboard-card-content">
+    <div fxLayout="row">
+      <div *ngFor="let product of products" style="display: flex; align-content: center; justify-content: center; flex-wrap: wrap;">
+        <mat-card>
+          <img mat-card-image [src]="product.image" width="50%" height="50%" />
+          {{ product.title }}
+          <mat-card-header>
+            <mat-card-title>
+              {{ product.title }}
+            </mat-card-title>
+            <mat-card-subtitle>
+              {{ product.price | currency : "BRL" }}
+            </mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content> por {{ product.brand }} </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="primary">Adicionar</button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- <mat-grid-list
+      cols="3"
+      rowHeight="fit"
+      gutterSize="1px"
+      [style.height]="'500px'"
+    >
+      <mat-grid-tile *ngFor="let product of products" colspan="1" rowspan="1">
+        <mat-card>
+          <img mat-card-image [src]="product.image" style="width: 50%" />
+          <mat-card-header>
+            <mat-card-title>
+              {{ product.title }}
+            </mat-card-title>
+            <mat-card-subtitle>
+              {{ product.price | currency : "BRL" }}
+            </mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content> por {{ product.brand }} </mat-card-content>
+          <button mat-raised-button color="primary">Adicionar</button>
+        </mat-card>
+      </mat-grid-tile>
+    </mat-grid-list> -->
+  </mat-card-content>
+</mat-card>
